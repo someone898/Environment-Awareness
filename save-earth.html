@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Save Earth - Environmental Awareness Website</title>
+    <link rel="stylesheet" href="cs/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">EcoPortfolio</div>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="problems.html">Problems</a></li>
+                <li><a href="solutions.html">Solutions</a></li>
+                <li><a href="save-earth.html">Save Earth</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="page-hero">
+        <div class="container">
+            <h1>Save Earth</h1>
+            <p>Take action and make a pledge to protect our planet.</p>
+        </div>
+    </section>
+
+    <section class="content container">
+        <h2>Take the Pledge</h2>
+        <p>Join Group 9 in committing to small, meaningful changes. Fill out the pledge form below to make your commitment public.</p>
+
+        <div class="pledge-form">
+            <form id="pledge-form">
+                <input type="text" id="pledge-name" placeholder="Your name" required>
+                <input type="email" id="pledge-email" placeholder="Your email" required>
+                <select id="pledge-choice">
+                    <option value="reduce-plastic">Reduce single-use plastic</option>
+                    <option value="conserve-water">Conserve water</option>
+                    <option value="plant-trees">Plant trees / support reforestation</option>
+                    <option value="commute-green">Use green transportation</option>
+                </select>
+                <textarea id="pledge-message" placeholder="Any additional commitments or notes"></textarea>
+                <button type="submit" class="btn">Submit Pledge</button>
+            </form>
+            <div id="pledge-thanks" style="display:none; margin-top:20px; background:#e9f7ef; padding:15px; border-radius:8px;">Thank you for pledging to help save the Earth!</div>
+        </div>
+
+        <script>
+            document.getElementById('pledge-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                document.getElementById('pledge-thanks').style.display = 'block';
+                // In a full app, post the pledge to a server or save locally
+                document.getElementById('pledge-form').reset();
+            });
+        </script>
+
+        <p class="skills"><strong>Skills:</strong> Informative content, form handling, engagement and layout.</p>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Environmental Awareness Website — Group 9. All rights reserved.</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

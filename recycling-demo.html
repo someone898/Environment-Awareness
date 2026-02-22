@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recycling App Demo - Environmental Awareness Portfolio</title>
+    <link rel="stylesheet" href="cs/style.css">
+    <style>
+        .demo-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .demo-section {
+            margin-bottom: 40px;
+        }
+        .recycling-form {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .recycling-form input, .recycling-form select, .recycling-form button {
+            display: block;
+            width: 100%;
+            margin-bottom: 10px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .recycling-list {
+            list-style: none;
+            padding: 0;
+        }
+        .recycling-list li {
+            background: #e9f7ef;
+            padding: 10px;
+            margin-bottom: 5px;
+            border-radius: 4px;
+        }
+        .source-code {
+            background: #f4f4f4;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+        .source-code pre {
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">EcoPortfolio</div>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="projects.html">Our Projects</a></li>
+                <li><a href="recycling.html">Recycling App</a></li>
+                <li><a href="climate.html">Climate Change</a></li>
+                <li><a href="blog.html">Eco-Friendly Blog</a></li>
+                <li><a href="skills.html">Skills</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="page-hero">
+        <div class="container">
+            <h1>Recycling App Demo & Source Code</h1>
+            <p>Experience the live demo of our recycling tracker and view the source code behind it.</p>
+        </div>
+    </section>
+
+    <section class="demo-container">
+        <div class="demo-section">
+            <h2>Live Demo</h2>
+            <p>Try out our recycling tracker below. Log your recycled items and see your environmental impact!</p>
+            <div class="recycling-form">
+                <h3>Log Recycled Item</h3>
+                <input type="text" id="item-name" placeholder="Item name (e.g., Plastic bottle)">
+                <select id="material-type">
+                    <option value="">Select material type</option>
+                    <option value="Plastic">Plastic</option>
+                    <option value="Paper">Paper</option>
+                    <option value="Glass">Glass</option>
+                    <option value="Metal">Metal</option>
+                    <option value="Organic">Organic</option>
+                </select>
+                <input type="number" id="quantity" placeholder="Quantity" min="1">
+                <button onclick="logRecycling()">Log Recycling</button>
+            </div>
+            <h3>Your Recycling Log</h3>
+            <ul id="recycling-list" class="recycling-list"></ul>
+            <p id="impact-message"></p>
+        </div>
+
+        <div class="demo-section">
+            <h2>View Source Code</h2>
+            <p>Below is the source code for this demo. In a full application, this would be built with React, Node.js, and MongoDB.</p>
+            <div class="source-code">
+                <h3>HTML</h3>
+                <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Recycling Tracker&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Recycling Tracker&lt;/h1&gt;
+    &lt;input type="text" id="item-name" placeholder="Item name"&gt;
+    &lt;select id="material-type"&gt;
+        &lt;option value="Plastic"&gt;Plastic&lt;/option&gt;
+        &lt;option value="Paper"&gt;Paper&lt;/option&gt;
+        &lt;!-- more options --&gt;
+    &lt;/select&gt;
+    &lt;input type="number" id="quantity" placeholder="Quantity"&gt;
+    &lt;button onclick="logRecycling()"&gt;Log Recycling&lt;/button&gt;
+    &lt;ul id="recycling-list"&gt;&lt;/ul&gt;
+    &lt;p id="impact-message"&gt;&lt;/p&gt;
+    &lt;script src="script.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+                <h3>JavaScript</h3>
+                <pre><code>let recyclingLog = [];
+
+function logRecycling() {
+    const itemName = document.getElementById('item-name').value;
+    const materialType = document.getElementById('material-type').value;
+    const quantity = document.getElementById('quantity').value;
+
+    if (itemName && materialType && quantity) {
+        const entry = { item: itemName, material: materialType, qty: quantity };
+        recyclingLog.push(entry);
+        updateDisplay();
+        calculateImpact();
+        // Clear form
+        document.getElementById('item-name').value = '';
+        document.getElementById('material-type').value = '';
+        document.getElementById('quantity').value = '';
+    } else {
+        alert('Please fill in all fields.');
+    }
+}
+
+function updateDisplay() {
+    const list = document.getElementById('recycling-list');
+    list.innerHTML = '';
+    recyclingLog.forEach(entry => {
+        const li = document.createElement('li');
+        li.textContent = `${entry.qty} x ${entry.item} (${entry.material})`;
+        list.appendChild(li);
+    });
+}
+
+function calculateImpact() {
+    const totalItems = recyclingLog.reduce((sum, entry) => sum + parseInt(entry.qty), 0);
+    const message = document.getElementById('impact-message');
+    message.textContent = `You've recycled ${totalItems} items! That's helping reduce waste and conserve resources.`;
+}</code></pre>
+
+                <h3>CSS</h3>
+                <pre><code>.recycling-form {
+    background: #f9f9f9;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.recycling-list {
+    list-style: none;
+    padding: 0;
+}
+
+.recycling-list li {
+    background: #e9f7ef;
+    padding: 10px;
+    margin-bottom: 5px;
+    border-radius: 4px;
+}</code></pre>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Environmental Awareness Portfolio. All rights reserved.</p>
+    </footer>
+
+    <script>
+        let recyclingLog = [];
+
+        function logRecycling() {
+            const itemName = document.getElementById('item-name').value;
+            const materialType = document.getElementById('material-type').value;
+            const quantity = document.getElementById('quantity').value;
+
+            if (itemName && materialType && quantity) {
+                const entry = { item: itemName, material: materialType, qty: quantity };
+                recyclingLog.push(entry);
+                updateDisplay();
+                calculateImpact();
+                // Clear form
+                document.getElementById('item-name').value = '';
+                document.getElementById('material-type').value = '';
+                document.getElementById('quantity').value = '';
+            } else {
+                alert('Please fill in all fields.');
+            }
+        }
+
+        function updateDisplay() {
+            const list = document.getElementById('recycling-list');
+            list.innerHTML = '';
+            recyclingLog.forEach(entry => {
+                const li = document.createElement('li');
+                li.textContent = `${entry.qty} x ${entry.item} (${entry.material})`;
+                list.appendChild(li);
+            });
+        }
+
+        function calculateImpact() {
+            const totalItems = recyclingLog.reduce((sum, entry) => sum + parseInt(entry.qty), 0);
+            const message = document.getElementById('impact-message');
+            message.textContent = `You've recycled ${totalItems} items! That's helping reduce waste and conserve resources.`;
+        }
+    </script>
+</body>
+</html>
